@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+
+CFFC System Login
+
+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+<style>
+
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+
+
+body{
+
+font-family:'Inter',sans-serif;
+
+min-height:100vh;
+
+background:
+linear-gradient(
+135deg,
+rgba(15,23,42,0.92),
+rgba(30,41,59,0.88)
+),
+url('bg1.jpeg');  
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+padding:120px 20px 90px;
+
+}
+
+
+
+.header{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+
+height:75px;
+
+background:rgba(15,23,42,0.92);
+
+backdrop-filter:blur(10px);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 60px;
+
+z-index:1000;
+
+}
+
+/* LOGO */
+
+.logo-text{
+
+font-size:24px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+color:white;
+
+}
+
+/* NAV */
+
+.nav a{
+
+text-decoration:none;
+
+color:#dbeafe;
+
+margin-left:30px;
+
+font-size:15px;
+
+transition:0.3s;
+
+}
+
+.nav a:hover{
+
+color:#38bdf8;
+
+}
+
+
+
+.login-wrapper{
+
+width:100%;
+
+max-width:1100px;
+
+display:grid;
+
+grid-template-columns:1fr 460px;
+
+gap:60px;
+
+align-items:center;
+
+}
+
+
+
+.left-content{
+
+color:white;
+
+}
+
+
+.badge{
+
+display:inline-block;
+
+padding:10px 18px;
+
+border-radius:50px;
+
+background:rgba(255,255,255,0.08);
+
+border:1px solid rgba(255,255,255,0.1);
+
+font-size:14px;
+
+margin-bottom:25px;
+
+}
+
+
+.left-content h1{
+
+font-size:58px;
+
+line-height:1.1;
+
+margin-bottom:25px;
+
+}
+
+
+.left-content p{
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#dbeafe;
+
+max-width:600px;
+
+}
+
+
+.feature-list{
+
+margin-top:35px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+
+
+.feature-item{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+font-size:16px;
+
+color:#e2e8f0;
+
+}
+
+
+
+.feature-icon{
+
+width:42px;
+
+height:42px;
+
+border-radius:12px;
+
+background:rgba(255,255,255,0.1);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:18px;
+
+}
+
+
+
+.card{
+
+background:rgba(255,255,255,0.97);
+
+padding:40px;
+
+border-radius:30px;
+
+box-shadow:0 25px 60px rgba(0,0,0,0.3);
+
+}
+
+
+.card-top{
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+
+.card-top img{
+
+width:60px;
+height:60px;
+
+margin-bottom:15px;
+
+}
+
+
+
+.card-top h2{
+
+font-size:32px;
+
+margin-bottom:10px;
+
+color:#0f172a;
+
+}
+
+
+
+.subtitle{
+
+color:#64748b;
+
+font-size:15px;
+
+}
+
+
+
+.toggle{
+
+display:flex;
+
+background:#eef2ff;
+
+padding:6px;
+
+border-radius:14px;
+
+margin-bottom:30px;
+
+}
+
+
+
+.toggle label{
+
+flex:1;
+
+text-align:center;
+
+padding:14px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-weight:600;
+
+transition:0.3s;
+
+color:#475569;
+
+}
+
+/* RADIO */
+
+input[type="radio"]{
+
+display:none;
+
+}
+
+
+
+#student:checked ~ .toggle label[for="student"],
+
+#staff:checked ~ .toggle label[for="staff"]{
+
+background:white;
+
+color:#0f172a;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+
+.form{
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+/* FIELD */
+
+.field{
+
+margin-bottom:22px;
+
+}
+
+/* LABEL */
+
+.field label{
+
+display:block;
+
+margin-bottom:10px;
+
+font-size:13px;
+
+font-weight:600;
+
+color:#475569;
+
+}
+
+/* INPUT */
+
+.field input{
+
+width:100%;
+
+padding:16px;
+
+border:1px solid #dbeafe;
+
+border-radius:14px;
+
+font-size:15px;
+
+background:#f8fafc;
+
+transition:0.3s;
+
+}
+
+
+.field input:focus{
+
+outline:none;
+
+border-color:#38bdf8;
+
+box-shadow:0 0 0 4px rgba(56,189,248,0.15);
+
+}
+
+
+.student-fields,
+.staff-fields{
+
+display:none;
+
+}
+
+
+#student:checked ~ .form .student-fields{
+
+display:block;
+
+}
+
+#staff:checked ~ .form .staff-fields{
+
+display:block;
+
+}
+
+
+.submit-btn{
+
+width:100%;
+
+padding:17px;
+
+border:none;
+
+border-radius:14px;
+
+background:#0f172a;
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+margin-top:10px;
+
+}
+
+
+.submit-btn:hover{
+
+background:#1e293b;
+
+transform:translateY(-2px);
+
+}
+
+
+.footer{
+
+position:fixed;
+
+bottom:0;
+left:0;
+
+width:100%;
+
+height:60px;
+
+background:rgba(15,23,42,0.95);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+color:#cbd5e1;
+
+font-size:14px;
+
+}
+
+
+@media(max-width:950px){
+
+.login-wrapper{
+
+grid-template-columns:1fr;
+
+}
+
+.left-content{
+
+text-align:center;
+
+}
+
+.left-content p{
+
+margin:auto;
+
+}
+
+.feature-item{
+
+justify-content:center;
+
+}
+
+.left-content h1{
+
+font-size:42px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.header{
+
+padding:0 20px;
+
+}
+
+.card{
+
+padding:30px;
+
+}
+
+.left-content h1{
+
+font-size:34px;
+
+}
+
+}
+
+</style>
+
+<script>
+function validateLogin(){
+
+let userType = document.querySelector('input[name="user"]:checked').value;
+
+    if(userType == "student"){
+
+        let regno = document.check.regno.value.trim().toUpperCase();
+        let password = document.check.spwd.value.trim();
+
+        document.check.regno.value = regno;
+
+        if(regno == ""){
+            alert("Enter Registration Number");
+            document.check.regno.focus();
+            return false;
+        }
+
+        if(!/^[A-Z0-9]+$/.test(regno)){
+            alert("Reg No must contain only uppercase letters and numbers");
+            document.check.regno.focus();
+            return false;
+        }
+
+        if(password == ""){
+            alert("Enter Password");
+            document.check.spwd.focus();
+            return false;
+        }
+
+        if(password.length < 4){
+            alert("Password must be at least 4 characters");
+            document.check.spwd.focus();
+            return false;
+        }
+    }
+
+    else if(userType == "admin"){
+
+        let username = document.check.adname.value.trim();
+        let password = document.check.apwd.value.trim();
+
+        if(username == ""){
+            alert("Enter Username");
+            document.check.adname.focus();
+            return false;
+        }
+
+        if(password == ""){
+            alert("Enter Password");
+            document.check.apwd.focus();
+            return false;
+        }
+
+        if(password.length < 4){
+            alert("Password must be at least 4 characters");
+            document.check.apwd.focus();
+            return false;
+        }
+    }
+
+    return true;
+}
+</script>
+
+</head>
+
+<body>
+
+
+<header class="header">
+
+<div class="logo-text">
+
+CFFC SYSTEM
+
+</div>
+
+<nav class="nav">
+
+<a href="home.html">
+
+Home
+
+</a>
+
+</nav>
+
+</header>
+
+
+
+<div class="login-wrapper">
+
+
+<div class="left-content">
+
+<div class="badge">
+
+Secure Academic Administration Portal
+
+</div>
+
+<h1>
+
+College Fee and Fine Collection System
+
+</h1>
+
+
+<div class="feature-list">
+
+
+
+<div class="feature-item">
+
+<div class="feature-icon">
+
+💳
+
+</div>
+
+Fee & Transaction Management
+
+</div>
+
+<div class="feature-item">
+
+<div class="feature-icon">
+
+📅
+
+</div>
+
+Attendance Fine Monitoring System
+
+</div>
+
+<div class="feature-item">
+
+<div class="feature-icon">
+
+📊
+
+</div>
+
+Fine Calculation & Reports
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<form method="POST" action="verify.php" name="check" onsubmit="return validateLogin()">
+
+<div class="card">
+
+<div class="card-top">
+
+<img src="logo1.png" alt="Logo">
+
+<h2>
+
+Welcome Back
+
+</h2>
+
+<div class="subtitle">
+
+Login to continue to the CFFC System
+
+</div>
+
+</div>
+
+<!-- RADIO -->
+
+<input type="radio" name="user" id="student" value="student" checked>
+
+<input type="radio" name="user" id="staff" value="admin">
+
+<!-- TOGGLE -->
+
+<div class="toggle">
+
+<label for="student">
+
+Student
+
+</label>
+
+<label for="staff">
+
+Staff / Admin
+
+</label>
+
+</div>
+
+<!-- FORM -->
+
+<div class="form">
+
+<!-- STUDENT -->
+
+<div class="student-fields">
+
+<div class="field">
+
+<label>
+
+REGISTRATION NUMBER
+
+</label>
+
+<input
+type="text"
+name="regno"
+placeholder="Enter Registration Number">
+
+</div>
+
+<div class="field">
+
+<label>
+
+PASSWORD
+
+</label>
+
+<input
+type="password"
+name="spwd"
+placeholder="Enter Password">
+
+</div>
+
+</div>
+
+
+<div class="staff-fields">
+
+<div class="field">
+
+<label>
+
+USERNAME
+
+</label>
+
+<input
+type="text"
+name="adname"
+placeholder="Enter Username">
+
+</div>
+
+<div class="field">
+
+<label>
+
+PASSWORD
+
+</label>
+
+<input
+type="password"
+name="apwd"
+placeholder="Enter Password">
+
+</div>
+
+</div>
+
+<button type="submit" class="submit-btn" >
+
+Login →
+
+</button>
+
+</div>
+
+</div>
+
+</form name="check" >
+
+</div>
+
+
+
+<footer class="footer">
+
+© 2026 CFFC System • J.H Patel Institute of Management and Technology
+
+</footer>
+
+</body>
+
+</html>
