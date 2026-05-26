@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Management System (CFFC)
 
 A web-based management system application designed to streamline administrative workflows, track records, and manage user data efficiently.
@@ -20,3 +21,7 @@ A web-based management system application designed to streamline administrative 
 3. Import the database configuration file (`.sql`) into your **phpMyAdmin**.
 4. Configure your database connection credentials in your connection PHP file.
 5. Open your browser and navigate to `http://localhost/CFFC`.
+=======
+# CFFC-SYSTEM
+A comprehensive Management System featuring automated fee tracking, user registration, and dynamic dashboard analytics. Developed using standard full-stack web technologies (PHP, MySQL, CSS) for efficient academic and administrative operations.
+>>>>>>> 8d3514b461ad1caef47277b9c20eea7aeeeca5eb
